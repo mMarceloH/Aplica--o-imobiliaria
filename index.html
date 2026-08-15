@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>imobiliaria</title>
+    <link rel="stylesheet" href="Orcamento.css">
+    <script src="https://cdn.jsdelivr.net/npm/brython@3/brython.min.js"></script>
+</head>
+<body onload="brython()">
+    <div id="header-container">
+        <div id="header">
+            <header>Formulario de orçamento R.M</header>
+            <div id="sub-header">
+                <button id="sub-header-button" type="button">home</button>
+                <button id="sub-header-button" type="button">about</button>
+                <button id="sub-header-button" type="button">services</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="form-container">
+        <div class="question-block active" data-step="0">
+            <div>
+                <h2 class="parameter-title">Tipo de Alocação</h2>
+
+                <form>
+                    <div class="base-row">
+                        <label class="base-label" for="tipo-casa">casa</label>
+                        <input class="base-input" id="tipo-casa" type="radio" name="tipo-alocacao" value="casa">
+                    </div>
+
+                    <div class="base-row">
+                        <label class="base-label" for="tipo-apartamento">apartamento</label>
+                        <input class="base-input" id="tipo-apartamento" type="radio" name="tipo-alocacao" value="apartamento">
+                    </div>
+
+                    <div class="base-row">
+                        <label class="base-label" for="tipo-studio">studio</label>
+                        <input class="base-input" id="tipo-studio" type="radio" name="tipo-alocacao" value="studio">
+                    </div>
+                </form>
+            </div>
+
+            <div>
+                <button class="next-button" type="button">avançar</button>
+            </div>
+        </div>
+
+        <div class="question-block hidden" data-step="1">
+            <form>
+                <h2 class="parameter-title">Quartos adicionais</h2>
+                <div class="base-row">
+                    <label class="base-label" id="label-quartos-adicionais" for="quartos-adicionais">custo adicional e mensalidade R$250 a mais</label>
+                    <input class="base-input" id="quartos-adicionais" type="checkbox">
+                </div>
+            </form>
+
+            <div>
+                <button class="next-button" type="button">avançar</button>
+            </div>
+        </div>
+
+        <div class="question-block hidden" data-step="2">
+            <form>
+                <h2 class="parameter-title">Garagem inclusa</h2>
+                <div class="base-row">
+                    <label class="base-label" for="garagem-inclusa">Reservar garagem?</label>
+                    <input class="base-input" id="garagem-inclusa" type="checkbox">
+                </div>
+            </form>
+
+            <div class="base-row hidden" id="vagas-adicionais-container">
+                <label class="base-label" for="vagas-adicionais">quantas vagas adicionais?</label>
+                <input class="base-input" id="vagas-adicionais" type="number">
+            </div>
+
+            <div>
+                <button class="next-button" type="button">avançar</button>
+            </div>
+        </div>
+
+        <div class="question-block hidden" data-step="3">
+            <form>
+                <h2 class="parameter-title">Possui crianças</h2>
+                <div class="base-row">
+                    <label class="base-label" for="criancas">Desconto de 5% caso tenha crianças</label>
+                    <input class="base-input" id="criancas" type="checkbox">
+                </div>
+            </form>
+
+            <div>
+                <button class="next-button" type="button">avançar</button>
+            </div>
+        </div>
+
+        <div class="question-block hidden" data-step="4">
+            <form>
+                <h2 class="parameter-title">Parcelamento do contrato</h2>
+                <div class="base-row">
+                    <label class="base-label" for="parcelas">Em quantas parcelas deseja pagar o contrato?</label>
+                    <select class="base-input" id="parcelas" style="width: 140px; height: 38px; border-radius: 8px; border: 2px solid #D15525; background-color: #ffffff; color: #313F48; padding: 0 10px;">
+                        <option value="">Selecione</option>
+                        <option value="1">1x</option>
+                        <option value="2">2x</option>
+                        <option value="3">3x</option>
+                        <option value="4">4x</option>
+                        <option value="5">5x</option>
+                    </select>
+                </div>
+            </form>
+
+            <div>
+                <button class="next-button" type="button">avançar</button>
+            </div>
+        </div>
+
+        <h2 class="result-title">resultado final</h2>
+        <div id="resultado-final" class="result-output hidden"></div>
+        <button id="resultado-submit-button" class="next-button resultado-button" type="button">Baixar Orçamento</button>
+    </div>
+
+    <div id="footer-container">
+        <footer>
+            <p>&copy; 2077 Imobiliária R.M. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script type="text/python" src="orcamento.py"></script>
+    <script src="gerar_csv.js"></script>
+</body>
+</html>
